@@ -1,7 +1,7 @@
 #!/bin/zsh
 source envs.sh
 
-gsutil mb gs://$BUCKET/
+gcloud storage buckets create gs://$BUCKET/
 gcloud iam service-accounts create velero \
     --display-name "Velero service account"
 
@@ -29,6 +29,6 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
     --member serviceAccount:$SERVICE_ACCOUNT_EMAIL \
     --role projects/$PROJECT_ID/roles/velero.server
 
-gsutil iam ch serviceAccount:$SERVICE_ACCOUNT_EMAIL:objectAdmin gs://${BUCKET}
+gcloud storage buckets add-iam-policy-binding gs://${BUCKET} --member=serviceAccount:$SERVICE_ACCOUNT_EMAIL --role=roles/storage.objectAdmin
 gcloud iam service-accounts keys create credentials-velero \
     --iam-account $SERVICE_ACCOUNT_EMAIL
